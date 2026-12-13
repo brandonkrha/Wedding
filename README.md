@@ -28,7 +28,6 @@ Search the files for **✏️**: every spot that needs your input is marked with
 - [ ] The bus home to the city: confirm it's happening (we'll add an "I need the bus" question to the RSVP form)
 
 **Send to Claude (photos go in the `images` folder)**
-- [ ] "How we met": a photo of Katie at McDonald's or from school days (Brandon's is in)
 - [ ] Dress-code inspiration photos (two spots ready on the info page)
 - [ ] Optional: a short video (spot ready at the bottom of Our story), a venue photo, more gallery photos (one empty spot ready)
 - [ ] If the Manarola photo is from the web, one of your own from that day

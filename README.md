@@ -31,15 +31,13 @@ Search the files for **✏️**: every spot that needs your input is marked with
 - [ ] Who guests contact with questions, and how (an email address is safer than a phone number on a public site)
 
 **Send to Claude**
-- [ ] The proposal story (when, where, how)
 - [ ] Timeline: years for "We met", "Our first date" and other milestones you'd like to add
 - [ ] Six to eight photos for Our story, plus one of the venue if you have it
-- [ ] Your final photo for the save the date (to replace `couple.jpg`)
 
 **Website admin**
 - [ ] Tick **Enforce HTTPS** in Settings → Pages once GitHub's DNS check passes
 
-**Done so far:** venue and wet-weather plan, getting there and home, where to stay, dress code (formal), and the FAQs on children, plus-ones and the unplugged ceremony. How we met is written.
+**Done so far:** venue and wet-weather plan, getting there and home, where to stay, dress code (formal), and the FAQs on children, plus-ones and the unplugged ceremony. How we met and the proposal are written, and the save the date photo is in.
 
 ## Files
 

@@ -31,7 +31,7 @@ body{background:var(--bg);color:var(--ink);font:20px/1.55 "Cormorant Garamond",G
 .frame{border:1px solid var(--line);outline:1px solid var(--line);outline-offset:-6px;padding:clamp(22px,5vw,44px) clamp(18px,5vw,48px) clamp(26px,5vw,40px);text-align:center}
 .etch{display:block;width:100%;height:auto;margin:0 auto 6px;max-width:500px}
 .crest{max-width:280px}
-.portrait{max-width:330px;margin-bottom:0}
+.portrait{max-width:380px;margin-bottom:0}
 .kicker{font-size:19px;letter-spacing:.04em;color:var(--soft);margin:14px 0 2px;font-style:italic}
 h1{font-family:"Pinyon Script","Snell Roundhand",cursive;font-weight:400;font-size:clamp(54px,13.5vw,80px);line-height:1.05;margin:4px 0 18px;color:var(--ink);text-wrap:balance}
 h1 .amp{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:.42em;color:var(--sand);margin:2px 0 6px;line-height:1}
@@ -71,20 +71,20 @@ h1 .amp{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;f
 <div class="stack">
 <main class="card">
 <div class="frame">
-<svg class="etch portrait" viewBox="0 0 320 322" role="img" aria-label="Photo of Katie and Brandon in an oval frame">
+<svg class="etch portrait" viewBox="0 0 340 320" role="img" aria-label="Photo of Katie and Brandon in a framed rectangle">
 <defs>
-<clipPath id="oval"><ellipse cx="160" cy="160" rx="128" ry="150"/></clipPath>
+<clipPath id="oval"><rect x="20" y="10" width="300" height="300"/></clipPath>
 </defs>
 <g clip-path="url(#oval)">
 <!-- shown until the photo is uploaded -->
-<rect width="320" height="320" fill="#f4edf0"/>
-<text x="160" y="178" text-anchor="middle" font-family="Pinyon Script, cursive" font-size="64" fill="#6b3358">K<tspan font-family="Cormorant Garamond, serif" font-style="italic" font-size="30" fill="#a9849a" dx="3" dy="-8">&amp;</tspan><tspan dx="3" dy="8">B</tspan></text>
+<rect width="340" height="320" fill="#f4edf0"/>
+<text x="170" y="178" text-anchor="middle" font-family="Pinyon Script, cursive" font-size="64" fill="#6b3358">K<tspan font-family="Cormorant Garamond, serif" font-style="italic" font-size="30" fill="#a9849a" dx="3" dy="-8">&amp;</tspan><tspan dx="3" dy="8">B</tspan></text>
 <!-- ✏️ YOUR PHOTO: replace couple.jpg in the repo with your own (same name). Portrait photo, faces in the upper-middle.
      If faces sit too low or high, change xMidYMid below to xMidYMin (show more of the top) or xMidYMax (more of the bottom). -->
-<image id="photo" href="couple.jpg" x="32" y="10" width="256" height="300" preserveAspectRatio="xMidYMid slice" style="display:none"/>
+<image id="photo" href="couple.jpg" x="20" y="10" width="300" height="300" preserveAspectRatio="xMidYMid slice" style="display:none"/>
 </g>
-<ellipse cx="160" cy="160" rx="128" ry="150" fill="none" stroke="#e3d6dc" stroke-width="1"/>
-<ellipse cx="160" cy="160" rx="133" ry="155" fill="none" stroke="#6b3358" stroke-width=".7" opacity=".6"/>
+<rect x="20" y="10" width="300" height="300" fill="none" stroke="#e3d6dc" stroke-width="1"/>
+<rect x="14" y="4" width="312" height="312" fill="none" stroke="#6b3358" stroke-width=".7" opacity=".6"/>
 </svg>
 
 <p class="kicker">Please save the date for the wedding of</p>

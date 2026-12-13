@@ -43,10 +43,10 @@ h1 .amp{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;f
 .place{margin:18px 0 0;font-size:20px;font-weight:600}
 .where{margin:0;color:var(--soft);font-size:17px}
 .follow{margin:18px 0 0;font-size:17px}
-.count{display:flex;justify-content:center;gap:clamp(14px,5vw,30px);margin:22px 0 4px;padding:14px 0;background:var(--wash)}
-.count div{display:grid;line-height:1.1}
-.count b{font-size:clamp(26px,7vw,34px);font-weight:500;font-variant-numeric:tabular-nums}
-.count span{font-size:14px;color:var(--soft)}
+.count{display:flex;justify-content:center;gap:clamp(2px,2vw,26px);margin:22px 0 4px;padding:14px 8px;background:var(--wash)}
+.count div{display:grid;line-height:1.1;min-width:3.2em}
+.count b{font-size:clamp(22px,6vw,32px);font-weight:500;font-variant-numeric:tabular-nums}
+.count span{font-size:13px;color:var(--soft)}
 .btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
 .btns a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--ink);color:var(--ink);text-decoration:none;font-size:17px;font-weight:600;transition:background .2s,color .2s}
 .btns a:first-child{background:var(--ink);color:var(--paper)}
@@ -55,6 +55,7 @@ h1 .amp{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;f
 .note{font-size:14px;color:var(--soft);margin:16px 0 0}
 .sail{transform-origin:center;animation:bob 6s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(1.5px)}}
+@media(max-width:400px){.count{gap:9px;padding:12px 4px}.count div{min-width:0}}
 @media(prefers-reduced-motion:reduce){.sail{animation:none}}
 @media(max-width:420px){body{padding:12px}.card{padding:9px}.frame{outline-offset:-5px}}
 </style>
@@ -116,9 +117,11 @@ h1 .amp{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;f
 <p class="where">Church Point, Pittwater · Sydney</p>
 
 <div class="count" id="count" aria-live="polite">
-<div><b id="d">–</b><span>days</span></div>
-<div><b id="w">–</b><span>weeks</span></div>
-<div><b id="m">–</b><span>months</span></div>
+<div><b id="m">–</b><span id="ml">months</span></div>
+<div><b id="d">–</b><span id="dl">days</span></div>
+<div><b id="h">–</b><span id="hl">hours</span></div>
+<div><b id="n">–</b><span id="nl">minutes</span></div>
+<div><b id="s">–</b><span id="sl">seconds</span></div>
 </div>
 
 <p class="follow">Formal invitation to follow</p>
@@ -152,15 +155,23 @@ const loc="Pasadena, 1858 Pittwater Rd, Church Point NSW 2105";
 const e=encodeURIComponent;
 document.getElementById("gcal").href=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${e(title)}&dates=20271105/20271106&details=${e(details)}&location=${e(loc)}`;
 
-const wed=new Date(2027,10,5);
-const tick=()=>{const now=new Date();const t=new Date(now.getFullYear(),now.getMonth(),now.getDate());
-const days=Math.max(0,Math.round((wed-t)/864e5));
-let months=(wed.getFullYear()-t.getFullYear())*12+(wed.getMonth()-t.getMonth());if(t.getDate()>wed.getDate())months--;
-document.getElementById("d").textContent=days.toLocaleString("en-AU");
-document.getElementById("w").textContent=Math.floor(days/7);
-document.getElementById("m").textContent=Math.max(0,months);
-if(days===0)document.getElementById("count").innerHTML="<div><b>Today!</b></div>";};
-tick();setInterval(tick,36e5);
+// Ceremony: 5pm Friday 5 November 2027, Sydney time (AEDT, UTC+11) = 06:00 UTC
+const wed=new Date(Date.UTC(2027,10,5,6,0,0));
+const el=id=>document.getElementById(id);
+const set=(id,v,word,pad)=>{el(id).textContent=pad?String(v).padStart(2,"0"):v;el(id+"l").textContent=v===1?word:word+"s";};
+let timer;
+const tick=()=>{const now=new Date();
+if(now>=wed){clearInterval(timer);el("count").innerHTML=now-wed<864e5?"<div><b>Today!</b></div>":"<div><b>Just married</b></div>";return;}
+let months=(wed.getFullYear()-now.getFullYear())*12+(wed.getMonth()-now.getMonth());
+const add=m=>{const d=new Date(now);d.setMonth(now.getMonth()+m);return d;};
+let step=add(months);
+while(step>wed){months--;step=add(months);}
+let r=Math.floor((wed-step)/1000);
+const days=Math.floor(r/86400);r%=86400;
+const hrs=Math.floor(r/3600);r%=3600;
+const mins=Math.floor(r/60),secs=r%60;
+set("m",months,"month");set("d",days,"day");set("h",hrs,"hour",true);set("n",mins,"minute",true);set("s",secs,"second",true);};
+tick();timer=setInterval(tick,1000);
 }
 </script>
 </body>

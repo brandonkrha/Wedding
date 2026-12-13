@@ -18,33 +18,33 @@ Live at **https://katieandbrandonkrha.com**, hosted free on GitHub Pages from th
 
 ## Your to-do list
 
-Search the files for **✏️**: every spot that needs your input is marked with it. Things still to find out or decide:
+Search the files for **✏️**: every spot that needs your input is marked with it.
 
 **Find out**
-- [ ] Parking tips at Pasadena (where to park, any costs or limits)
 - [ ] Ceremony arrival time, and timings for drinks, canapés and the reception
-- [ ] Confirm the drive time from the city (the site says about 45 minutes; adjust if you'd rather say less)
 
 **Decide**
 - [ ] Gifts: registry, wishing well, or none
 - [ ] The bus home to the city: confirm it's happening (we'll add an "I need the bus" question to the RSVP form)
-- [ ] Who guests contact with questions, and how (an email address is safer than a phone number on a public site)
 
-**Send to Claude**
-- [ ] Timeline: years for "We met", "Our first date" and other milestones you'd like to add
-- [ ] Six to eight photos for Our story, plus one of the venue if you have it
+**Send to Claude (photos go in the `images` folder)**
+- [ ] "How we met": a photo of Katie at McDonald's or from school days (Brandon's is in)
+- [ ] Dress-code inspiration photos (two spots ready on the info page)
+- [ ] Optional: a short video (spot ready at the bottom of Our story), a venue photo, more gallery photos (one empty spot ready)
+- [ ] If the Manarola photo is from the web, one of your own from that day
 
 **Website admin**
 - [ ] Tick **Enforce HTTPS** in Settings → Pages once GitHub's DNS check passes
 
-**Done so far:** venue and wet-weather plan, getting there and home, where to stay, dress code (formal), and the FAQs on children, plus-ones and the unplugged ceremony. How we met and the proposal are written, and the save the date photo is in.
+**Done so far:** save the date and photo; venue and wet-weather plan; getting there and home, including parking and the public bus; where to stay; dress code; FAQs; How we met; the proposal with photos; the full timeline from June 2015 to the wedding; a 14-photo gallery (click any photo to see it full size).
 
 ## Files
 
 | File | What it is |
 |---|---|
 | `index.html` | Save-the-date homepage (has its own styles built in) |
-| `couple.jpg` | Photo shown in the oval frame on the save the date |
+| `couple.jpg` | Photo shown in the frame on the save the date |
+| `images/` | Photos for the Our story page (proposal and gallery) |
 | `story.html` | Our story |
 | `info.html` | Wedding info: the day, venue, getting there, where to stay, what to wear, gifts |
 | `faq.html` | FAQs (questions open and close when clicked) |

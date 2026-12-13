@@ -18,17 +18,28 @@ Live at **https://katieandbrandonkrha.com**, hosted free on GitHub Pages from th
 
 ## Your to-do list
 
-Search the files for **✏️**: every spot that needs your input is marked with it.
+Search the files for **✏️**: every spot that needs your input is marked with it. Things still to find out or decide:
 
-| Where | What to do |
-|---|---|
-| `couple.jpg` | It's a placeholder for now (cropped from Instagram). Replace it with your favourite photo, keeping the **same file name**. Portrait, faces in the upper-middle, about 1000–1500px wide, under 500 KB. |
-| `story.html` | Write "How we met" and "The proposal", fill in the timeline years, and add photos. |
-| `info.html` | Replace each **TBC** as things are confirmed: run-sheet times, parking, transport home, accommodation picks, dress code, gifts. |
-| `faq.html` | Answer the **TBC** questions (kids, photos at the ceremony, wet-weather plan, contact person). |
-| `rsvp.html` | Nothing yet. We'll build the RSVP form when invitations go out. |
+**Find out**
+- [ ] Parking tips at Pasadena (where to park, any costs or limits)
+- [ ] Ceremony arrival time, and timings for drinks, canapés and the reception
+- [ ] Confirm the drive time from the city (the site says about 45 minutes; adjust if you'd rather say less)
 
-Unconfirmed details show on the site as a small **TBC** tag, so you can see at a glance what's left.
+**Decide**
+- [ ] Gifts: registry, wishing well, or none
+- [ ] The bus home to the city: confirm it's happening (we'll add an "I need the bus" question to the RSVP form)
+- [ ] Who guests contact with questions, and how (an email address is safer than a phone number on a public site)
+
+**Send to Claude**
+- [ ] The proposal story (when, where, how)
+- [ ] Timeline: years for "We met", "Our first date" and other milestones you'd like to add
+- [ ] Six to eight photos for Our story, plus one of the venue if you have it
+- [ ] Your final photo for the save the date (to replace `couple.jpg`)
+
+**Website admin**
+- [ ] Tick **Enforce HTTPS** in Settings → Pages once GitHub's DNS check passes
+
+**Done so far:** venue and wet-weather plan, getting there and home, where to stay, dress code (formal), and the FAQs on children, plus-ones and the unplugged ceremony. How we met is written.
 
 ## Files
 

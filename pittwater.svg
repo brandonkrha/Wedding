@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 130" preserveAspectRatio="xMidYMax slice">
+  <!-- Pittwater from Church Point in plum tones: distant headlands, Scotland Island, the jetty and a moored yacht -->
+  <path d="M0 70 C70 52 130 48 200 58 C270 66 300 44 380 46 C440 48 480 62 540 60 C610 56 650 40 720 44 C790 48 850 58 900 62 L900 130 L0 130Z" fill="#4b2a40" stroke="#b79aab" stroke-width=".8"/>
+  <path d="M300 86 C350 64 410 60 470 68 C520 74 560 82 600 88Z" fill="#583550" stroke="#c9b0bf" stroke-width=".8"/>
+  <rect y="86" width="900" height="44" fill="#3b1d31"/>
+  <g stroke="#b79aab" stroke-width=".8" stroke-linecap="round" opacity=".7">
+    <path d="M40 98h40M150 108h26M240 96h52M380 112h30M470 100h44M620 106h34M700 96h50M800 112h40M90 120h30M540 122h36M330 124h22M760 124h30"/>
+  </g>
+  <g fill="none" stroke="#fdfcf9" stroke-width="1.1" stroke-linejoin="round">
+    <path d="M-4 112 L230 94 L232 98 L-4 118Z" fill="#3b1d31"/>
+    <path d="M10 116v10M40 114v11M70 111v11M100 109v11M130 107v10M160 104v10M190 102v9M220 99v9"/>
+    <path d="M200 97v-13M226 95v-13"/>
+    <path d="M640 104 L700 104 L692 112 L648 112Z" fill="#3b1d31"/>
+    <path d="M670 103 V48"/>
+    <path d="M671 50 L671 100 L697 100Z" fill="#fdfcf9" fill-opacity=".12"/>
+    <path d="M669 56 L669 100 L648 100Z"/>
+  </g>
+  <circle cx="770" cy="30" r="14" fill="none" stroke="#d8b98f" stroke-width="1"/>
+  <g fill="none" stroke="#e3d6dc" stroke-width=".9" stroke-linecap="round"><path d="M180 26 q5 -5 10 0 q5 -5 10 0"/><path d="M214 14 q4 -4 8 0 q4 -4 8 0"/></g>
+</svg>

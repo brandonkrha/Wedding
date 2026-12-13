@@ -1,0 +1,112 @@
+/* Shared styles for every page except the save-the-date (index.html), which keeps its own.
+   VOICE  semi-formal, warm, unhurried: like the printed details card that comes with an invitation
+   COLOUR deep plum bands, white paper, near-black ink, plum and mauve accents (same as the save the date)
+   TYPE   Pinyon Script for names only, Cormorant Garamond for everything else */
+
+:root{--blue:#3b1d31;--deep:#2a1423;--plum:#6b3358;--paper:#fdfcf9;--ink:#2e2430;--soft:#5a4d58;--sand:#a9849a;--wash:#f4edf0;--line:#e3d6dc;color-scheme:light}
+/* --blue is the deep plum band colour (kept the old name so nothing else had to change) */
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:19px/1.6 "Cormorant Garamond",Garamond,"Times New Roman",serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--plum);text-decoration-color:var(--sand);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--sand);outline-offset:3px}
+
+/* ---------- Top navigation bar (same on every page) ---------- */
+.nav{position:sticky;top:0;z-index:10;background:var(--blue);color:var(--paper)}
+.nav-in{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px max(16px,4vw);flex-wrap:wrap}
+.mono{font-family:"Pinyon Script",cursive;font-size:30px;line-height:1;color:var(--paper);text-decoration:none;white-space:nowrap}
+.links{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;list-style:none;margin:0;padding:0}
+.links a{color:var(--paper);text-decoration:none;font-size:18px;font-weight:500;padding:8px 0;border-bottom:1px solid transparent}
+.links a:hover{border-bottom-color:var(--sand)}
+.links a[aria-current=page]{border-bottom-color:var(--paper)}
+.links .rsvp{border:1px solid var(--paper);padding:6px 14px}
+.links .rsvp:hover{background:var(--paper);color:var(--blue)}
+.soon{font-size:13px;font-style:italic;opacity:.8;margin-left:4px}
+
+/* ---------- Section links that jump down the page ---------- */
+.jump{position:sticky;top:58px;z-index:9;background:var(--paper);border-bottom:1px solid var(--line)}
+.jump-in{max-width:1100px;margin:0 auto;display:flex;gap:6px 24px;overflow-x:auto;padding:10px max(16px,4vw);scrollbar-width:none}
+.jump a{flex:none;font-size:17px;color:var(--soft);text-decoration:none;padding:4px 0;border-bottom:1px solid transparent}
+.jump a:hover,.jump a.on{color:var(--ink);border-bottom-color:var(--sand)}
+
+/* ---------- Page header with the Pittwater drawing ---------- */
+.head{background:var(--blue);color:var(--paper);text-align:center;padding:28px max(16px,4vw) 0;overflow:hidden}
+.head h1{font-weight:500;font-size:clamp(38px,6vw,54px);line-height:1.05;margin:0 0 6px;letter-spacing:-.01em}
+.head p{margin:0 auto;max-width:560px;font-size:19px;opacity:.9}
+.head svg{display:block;width:100%;max-width:900px;height:auto;margin:22px auto 0}
+
+/* ---------- Content ---------- */
+main{max-width:1100px;margin:0 auto;padding:0 max(16px,4vw)}
+section{padding:clamp(36px,6vw,64px) 0;border-bottom:1px solid var(--line)}
+section:last-child{border-bottom:0}
+h2{font-weight:500;font-size:clamp(30px,4vw,40px);line-height:1.1;margin:0 0 14px}
+h3{font-weight:600;font-size:21px;margin:0 0 4px}
+p{margin:0 0 14px;max-width:68ch}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:start}
+.lede{font-size:21px}
+.muted{color:var(--soft)}
+.tbc{display:inline-block;font-size:14px;font-style:italic;color:var(--plum);border:1px solid var(--sand);padding:0 8px;margin-left:6px;vertical-align:middle;white-space:nowrap}
+.note{font-size:16px;color:var(--soft);font-style:italic}
+
+/* Schedule: a list with large hanging times */
+.sched{list-style:none;margin:8px 0 0;padding:0}
+.sched li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:20px;padding:16px 0;border-top:1px solid var(--line)}
+.sched li:last-child{border-bottom:1px solid var(--line)}
+.sched time{font-size:28px;line-height:1.1;white-space:nowrap}
+.sched p{margin:0}
+
+/* Cards for places to stay */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(12.5em,1fr));gap:18px;margin-top:10px}
+.card{background:var(--wash);padding:20px 22px}
+.card p{margin:0;font-size:17px}
+
+/* Buttons */
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--plum);color:var(--plum);text-decoration:none;font-size:17px;font-weight:600;background:none;font-family:inherit;cursor:pointer}
+.btn.fill,.btn:hover{background:var(--plum);color:var(--paper)}
+
+/* Photo and video slots, ready for real images */
+.photo{aspect-ratio:4/3;background:var(--wash);border:1px solid var(--line);display:grid;place-items:center;text-align:center;color:var(--soft);font-style:italic;font-size:16px;padding:12px}
+.photo.wide{aspect-ratio:16/9}
+.photo img,.photo video{width:100%;height:100%;object-fit:cover}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}
+
+/* Story timeline */
+.timeline{list-style:none;margin:10px 0 0;padding:0;border-left:1px solid var(--sand)}
+.timeline li{position:relative;padding:0 0 26px 26px}
+.timeline li::before{content:"";position:absolute;left:-6px;top:9px;width:11px;height:11px;border-radius:50%;background:var(--paper);border:1px solid var(--sand)}
+.timeline .when{font-size:16px;color:var(--plum);font-style:italic}
+
+/* FAQ accordions */
+.faq-group{margin-top:8px}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:16px 0;font-size:21px;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-weight:400;font-size:26px;color:var(--plum);flex:none}
+details[open] summary::after{content:"–"}
+details .a{padding:0 0 18px}
+details .a p:last-child{margin-bottom:0}
+
+/* Footer */
+footer{background:var(--blue);color:var(--paper);text-align:center;padding:36px max(16px,4vw) 40px}
+footer .mono{font-size:40px}
+footer p{margin:8px auto 0;opacity:.85;font-size:17px;max-width:none}
+footer a{color:var(--paper)}
+
+@media(max-width:720px){
+  html{scroll-padding-top:150px}
+  .two{grid-template-columns:minmax(0,1fr)}
+  .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sched li{grid-template-columns:5.5em minmax(0,1fr);gap:14px}
+  .sched time{font-size:23px}
+  .nav{position:static}
+  .nav-in{flex-direction:column;gap:2px;padding-bottom:6px}
+  .mono{font-size:28px}
+  .links{flex-wrap:nowrap;gap:16px;justify-content:center}
+  .links a{font-size:17px;white-space:nowrap}
+  .links .rsvp{padding:4px 10px}
+  .jump{top:0}
+}

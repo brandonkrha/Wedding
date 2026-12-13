@@ -1,86 +1,91 @@
 # Katie & Brandon — wedding website
 
-Live at **https://katieandbrandonkrha.com** (placeholder: change it in the two places listed below).
+Live at **https://katieandbrandonkrha.com**, hosted free on GitHub Pages from this repo.
+
+---
+
+## What's new in this version
+
+- **Save the date (`index.html`)**
+  - Your photo now sits in an oval frame at the top.
+  - New colour scheme: deep plum background, with plum and mauve as small accents, and near-black text for readability.
+  - Bigger text throughout for guests with low vision.
+  - A row of links under the card to the new pages.
+  - If `couple.jpg` is ever missing, the frame shows a "K & B" monogram instead of a broken image.
+- **New pages:** Our story, Wedding info, FAQs and RSVP (coming soon), all matching the plum scheme.
+- **Shared menu:** every page except the save the date has the same top menu and footer, controlled from one file (`site.js`).
+- **Link preview (`og-image.jpg`)** updated to the new card, so texted links show your photo and names.
+
+## Your to-do list
+
+Search the files for **✏️**: every spot that needs your input is marked with it.
+
+| Where | What to do |
+|---|---|
+| `couple.jpg` | It's a placeholder for now (cropped from Instagram). Replace it with your favourite photo, keeping the **same file name**. Portrait, faces in the upper-middle, about 1000–1500px wide, under 500 KB. |
+| `story.html` | Write "How we met" and "The proposal", fill in the timeline years, and add photos. |
+| `info.html` | Replace each **TBC** as things are confirmed: run-sheet times, parking, transport home, accommodation picks, dress code, gifts. |
+| `faq.html` | Answer the **TBC** questions (kids, photos at the ceremony, wet-weather plan, contact person). |
+| `rsvp.html` | Nothing yet. We'll build the RSVP form when invitations go out. |
+
+Unconfirmed details show on the site as a small **TBC** tag, so you can see at a glance what's left.
 
 ## Files
 
 | File | What it is |
 |---|---|
-| `index.html` | The save-the-date homepage |
-| `wedding.ics` | Calendar file behind the "Add to Apple Calendar" button |
-| `og-image.jpg` | Preview image shown when the link is texted or shared |
-| `favicon.svg` | Little K&B icon in the browser tab |
-| `CNAME` | Tells GitHub Pages which domain to use |
-| `.nojekyll` | Tells GitHub to serve the files as-is |
+| `index.html` | Save-the-date homepage (has its own styles built in) |
+| `couple.jpg` | Photo shown in the oval frame on the save the date |
+| `story.html` | Our story |
+| `info.html` | Wedding info: the day, venue, getting there, where to stay, what to wear, gifts |
+| `faq.html` | FAQs (questions open and close when clicked) |
+| `rsvp.html` | RSVP, "coming soon" for now |
+| `styles.css` | Shared look for every page except the save the date |
+| `site.js` | Shared menu and footer: edit the menu once here and every page updates |
+| `pittwater.svg` | Waterfront drawing in the page headers |
+| `wedding.ics` | Calendar file behind "Add to Apple Calendar" |
+| `og-image.jpg` | Preview image when the link is texted or shared |
+| `favicon.svg` | K&B icon in the browser tab |
+| `CNAME` | Tells GitHub Pages to use katieandbrandonkrha.com |
 
-## Changing the domain
+## How to update the site
 
-If you buy a different domain, update it in:
-1. `CNAME` (the only line in the file)
-2. `index.html`: the two `og:url` / `og:image` lines near the top
+1. Make the change (or get the new file from Claude).
+2. In the repo: **Add file → Upload files**, drag the file(s) in, then **Commit changes**. A file with the same name replaces the old one.
+3. Wait 1–2 minutes and refresh the site. Use a private window if you still see the old version.
 
-## Setup (one-off, ~30 minutes)
+Make sure downloaded files keep their exact names. If your computer renames one to `index (1).html`, rename it back before uploading.
 
-### 1. Buy the domain
-- Buy `katieandbrandonkrha.com` (or your choice) from a registrar such as Cloudflare, Namecheap or VentraIP.
-- Turn on **domain privacy** (WHOIS privacy) so your name and address aren't public.
-- Turn **off** auto-renew if you only want it for a year (you can do this later).
+## Editing tips
 
-### 2. Create the repo
-- New **public** repo, e.g. `wedding`. (Free GitHub Pages needs a public repo.)
-- Add all the files in this folder to the root of the `main` branch and push.
-
-### 3. Turn on GitHub Pages
-- Repo → **Settings → Pages**
-- Source: **Deploy from a branch** → Branch: `main`, folder: `/ (root)` → Save.
-- Under **Custom domain**, enter `katieandbrandonkrha.com` → Save.
-
-### 4. Add DNS records at your registrar
-Delete any existing "parking" A/CNAME records for the root domain, then add:
-
-| Type | Host / Name | Value |
-|---|---|---|
-| A | `@` | `185.199.108.153` |
-| A | `@` | `185.199.109.153` |
-| A | `@` | `185.199.110.153` |
-| A | `@` | `185.199.111.153` |
-| AAAA | `@` | `2606:50c0:8000::153` |
-| AAAA | `@` | `2606:50c0:8001::153` |
-| AAAA | `@` | `2606:50c0:8002::153` |
-| AAAA | `@` | `2606:50c0:8003::153` |
-| CNAME | `www` | `YOUR-GITHUB-USERNAME.github.io` |
-
-If you use Cloudflare, set these records to **DNS only** (grey cloud), not proxied.
-
-### 5. Verify the domain (stops anyone else using it on GitHub)
-- Your GitHub **profile Settings → Pages → Add a domain**, enter the domain, and add the TXT record it gives you at your registrar.
-
-### 6. Turn on HTTPS
-- Once DNS has updated (usually under an hour, can take up to 24h), go back to **Settings → Pages** and tick **Enforce HTTPS**.
-
-### 7. Test
-- Open the site on an iPhone and tap **Add to Apple Calendar**: it should offer to add the event.
-- Tap **Add to Google Calendar** and **View on map**.
-- Text the link to yourself and check the preview image appears.
+- **Menu:** edit the `pages` list at the top of `site.js`. To switch RSVPs on, set `rsvpOpen = true`.
+- **Photos on other pages:** put images in an `images/` folder, then replace a placeholder such as
+  `<div class="photo">Photo</div>` with `<div class="photo"><img src="images/your-photo.jpg" alt="Short description"></div>`.
+- **Preview before uploading:** open `index.html` from your computer in a browser and click around.
 
 ## Privacy rules for this repo
 
 The repo is public, so **never commit**:
 - guest names, addresses, phone numbers or emails
-- RSVP responses, dietary needs
+- RSVP responses or dietary needs
 - seating plans, supplier contracts or prices
 
-Those live in private tools (Google Form/Sheet for RSVPs, a private sheet for seating) and the website only *links* to the RSVP form.
+Those live in private tools (a Google Form/Sheet for RSVPs, a private sheet for seating). The website only links to them.
 
 ## Roadmap
 
-1. ✅ Save the date (now)
-2. Invitation & details pages: schedule, accommodation near Church Point, dress code, FAQ
-3. RSVP: Google Form linked from the site; responses go to a private Google Sheet
-4. Seating & planning: kept private (not on this site), shared only with Katie, Brandon and venue staff
+1. ✅ Save the date live
+2. 🟡 Details pages drafted: fill in TBCs, story text and photos
+3. ⬜ RSVP: Google Form linked from the site, responses go to a private Google Sheet
+4. ⬜ Seating and planning: kept private, off this site
+5. ⬜ After the wedding: thank-you note and photo gallery
+
+## One-off setup (already done)
+
+Domain bought at Namecheap; DNS points to GitHub Pages (four A records `185.199.108–111.153`, four AAAA records `2606:50c0:8000–8003::153`, CNAME `www` → `brandonkrha.github.io`); domain verified in GitHub settings. Remaining: tick **Enforce HTTPS** in Settings → Pages once GitHub allows it.
 
 ## After the wedding
 
 1. Repo → Settings → Pages → **Unpublish**, or delete the repo.
 2. Remove the verified domain from your GitHub settings.
-3. Turn off auto-renew at the registrar and let the domain lapse.
+3. Turn off auto-renew at Namecheap and let the domain lapse.

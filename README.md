@@ -6,15 +6,15 @@ Live at **https://katieandbrandonkrha.com**, hosted free on GitHub Pages from th
 
 ## What's new in this version
 
-- **Save the date (`index.html`)**
-  - Your photo now sits in an oval frame at the top.
-  - New colour scheme: deep plum background, with plum and mauve as small accents, and near-black text for readability.
-  - Bigger text throughout for guests with low vision.
-  - A row of links under the card to the new pages.
-  - If `couple.jpg` is ever missing, the frame shows a "K & B" monogram instead of a broken image.
-- **New pages:** Our story, Wedding info, FAQs and RSVP (coming soon), all matching the plum scheme.
-- **Shared menu:** every page except the save the date has the same top menu and footer, controlled from one file (`site.js`).
-- **Link preview (`og-image.jpg`)** updated to the new card, so texted links show your photo and names.
+- **New save the date (`index.html`): a letter in a plum envelope.**
+  - Guests first see a close-up of a plum envelope, "With love from Katie & Brandon", sealed with an ivory-silver wax seal with a K&B monogram.
+  - Tapping anywhere (or scrolling) breaks the seal. The view pulls back, the flap lifts, and an ivory deckle-edged card rises out with two polaroids and a "Save the date" heart tag. It takes about 2 seconds.
+  - Scrolling down shows the details: names and date, "Celebrate with us at Pasadena", the live countdown, "Formal invitation to follow", the calendar and map buttons, links to the other pages, four polaroids of favourite moments, and a photo footer signed "Sincerely, Katie & Brandon" with a **Back to envelope** button.
+  - **Skip to the details** sits under the closed envelope. Guests who have opened it before go straight to the open envelope next time.
+  - If a guest has "reduce motion" switched on, the envelope simply fades open with no zooming or flipping.
+  - Everything is drawn in code (HTML, CSS and SVG): envelope, wax seal, card, heart and paper grain. No bought images.
+- **New photo copies in `images/`:** smaller, square versions for the polaroids (`polaroid-*.jpg`) and a black-and-white footer photo (`footer-hunter-valley.jpg`), so the page loads quickly on phones.
+- **Link preview (`og-image.jpg`)** remade to show the open envelope and the names.
 
 ## Your to-do list
 
@@ -32,6 +32,10 @@ Search the files for **✏️**: every spot that needs your input is marked with
 - [ ] Optional: a short video (spot ready at the bottom of Our story), a venue photo, more gallery photos (one empty spot ready)
 - [ ] If the Manarola photo is from the web, one of your own from that day
 
+**Save the date**
+- [ ] Choose whether returning guests should land on the open envelope (current) or see the sealed envelope every time
+- [ ] Optional: swap any of the polaroid photos (see Editing tips)
+
 **Website admin**
 - [ ] Tick **Enforce HTTPS** in Settings → Pages once GitHub's DNS check passes
 
@@ -42,8 +46,8 @@ Search the files for **✏️**: every spot that needs your input is marked with
 | File | What it is |
 |---|---|
 | `index.html` | Save-the-date homepage (has its own styles built in) |
-| `couple.jpg` | Photo shown in the frame on the save the date |
-| `images/` | Photos for the Our story page (proposal and gallery) |
+| `couple.jpg` | Original Komodo couple photo (the envelope uses the smaller copy `images/polaroid-padar.jpg`) |
+| `images/` | All photos: Our story page, plus the `polaroid-*.jpg` and `footer-hunter-valley.jpg` copies used on the save the date |
 | `story.html` | Our story |
 | `info.html` | Wedding info: the day, venue, getting there, where to stay, what to wear, gifts |
 | `faq.html` | FAQs (questions open and close when clicked) |
@@ -65,6 +69,9 @@ Search the files for **✏️**: every spot that needs your input is marked with
 Make sure downloaded files keep their exact names. If your computer renames one to `index (1).html`, rename it back before uploading.
 
 ## Editing tips
+
+- **Save-the-date photos:** the two envelope polaroids and the four "favourite moments" polaroids are marked ✏️ in `index.html`. To swap one, put a **square** photo in `images/` and change the file name in that line. Square photos about 640 × 640 pixels load fastest.
+- **Replay the envelope while testing:** add `?open` to the address to skip it, or click **Back to envelope** at the bottom to close it again. If your browser remembers you opened it, a private window shows it sealed.
 
 - **Menu:** edit the `pages` list at the top of `site.js`. To switch RSVPs on, set `rsvpOpen = true`.
 - **Photos on other pages:** put images in an `images/` folder, then replace a placeholder such as

@@ -13,7 +13,7 @@ window.KB_PHOTOS = {
   // The photo strip: four photos, top to bottom. The photobooth on the
   // first screen prints this strip, and the same strip is tucked in after opening.
   strip: [
-    "images/strip-padar.jpg",
+    "images/strip-london-rooftop.jpg",
     "images/strip-hunter-valley.jpg",
     "images/strip-dancing.jpg",
     "images/strip-florence.jpg"
@@ -21,6 +21,6 @@ window.KB_PHOTOS = {
 
   // The big photo behind the words "Save the Date" after opening.
   // A landscape (wider than tall) photo looks best here.
-  feature: "images/florence-engaged.jpg"
+  feature: "couple.jpg"
 
 };

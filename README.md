@@ -7,13 +7,13 @@ Live at **https://katieandbrandonkrha.com**, hosted free on GitHub Pages from th
 ## What's new in this version
 
 - **New save the date (`index.html`): a photobooth and a love letter.**
-  - **First screen:** "Katie & Brandon · We are getting *Married*", a silver photobooth slot that keeps printing black-and-white photo strips, feeding them out in small stop-start jolts like an old photobooth (four photos at a time, cycling through your list, and slightly different every time), then "Save the *Date*", 5th November 2027 and an **Open invitation** button.
+  - **First screen:** "Katie & Brandon Krha · We are getting *Married*", a silver photobooth slot that prints one black-and-white photo strip of four photos, feeding it out in small stop-start jolts like an old photobooth, then leaving it there, then "Save the *Date*", 5th November 2027 and an **Open invitation** button.
   - **After opening:** "Please save the date for the wedding of Katie & Brandon", the date and place, then a collage: a tilted black-and-white photo with "Save the *Date*" across it, an ivory letter card with a Church Point postmark ("We'd love to celebrate this special day with you"), and a photo strip tucked across them.
   - Then, unchanged: the countdown, "Formal invitation to follow", the calendar and map buttons, the address, the links to Our story, Wedding info, FAQs and RSVP, and a **Reopen invitation** link underneath that takes guests back to the photobooth to watch it again.
   - Everything fades gently into view as guests scroll. With "reduce motion" switched on, nothing moves and the strip simply sits in the photobooth.
   - Linking straight to `katieandbrandonkrha.com/#details` skips the first screen.
 - **New file `photos.js`:** the one place to change the photos (see Editing tips). Photos are turned black and white automatically, so colour photos are fine.
-- **New photo:** `images/polaroid-hunter-valley.jpg` (a square black-and-white copy for the strip).
+- **Strip photos:** `images/strip-padar.jpg`, `strip-hunter-valley.jpg`, `strip-dancing.jpg` and `strip-florence.jpg` are sharp copies cropped to the photobooth frame shape.
 - **Link preview (`og-image.jpg`)** remade to show the collage and names.
 - The background on every page is now the same warm ivory.
 
@@ -48,7 +48,7 @@ Search the files for **✏️**: every spot that needs your input is marked with
 |---|---|
 | `photos.js` | ✏️ The list of photos used on the save the date |
 | `index.html` | Save-the-date homepage (has its own styles built in) |
-| `couple.jpg` | Original Komodo couple photo (the strip uses the smaller copy `images/polaroid-padar.jpg`) |
+| `couple.jpg` | Original Komodo couple photo (the strip uses the copy `images/strip-padar.jpg`) |
 | `images/` | All photos: Our story page, plus the `polaroid-*.jpg` and `footer-hunter-valley.jpg` copies used on the save the date |
 | `story.html` | Our story |
 | `info.html` | Wedding info: the day, venue, getting there, where to stay, what to wear, gifts |
@@ -76,8 +76,8 @@ Make sure downloaded files keep their exact names. If your computer renames one 
   1. Upload the new photo into the `images` folder.
   2. Open `photos.js` and change a file name in the `strip` list, or the `feature` line for the big "Save the Date" photo. Keep the quote marks and the comma at the end of each line.
   3. Upload `photos.js` again. That's it: both photo strips and the big photo update together.
-  - The strip can have as many photos as you like. The photobooth prints four at a time and keeps cycling. The tucked-in strip shows the first four.
-  - Square or landscape photos, with your faces near the middle, crop best. Photos about 1000 pixels wide load quickly on phones.
+  - The strip holds four photos, top to bottom. The same strip appears in the photobooth and tucked in after opening.
+  - Landscape photos with your faces near the middle crop best. Use photos at least 1000 pixels wide so they stay sharp.
 - **Testing:** add `#details` to the address to skip the first screen.
 
 - **Menu:** edit the `pages` list at the top of `site.js`. To switch RSVPs on, set `rsvpOpen = true`.

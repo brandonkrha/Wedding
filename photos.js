@@ -4,21 +4,19 @@
    - Put the new photo in the "images" folder (upload it with the others).
    - Change or add the file name below, keeping the quote marks and commas.
    - Colour photos are fine: the site turns them black and white for you.
-   - Square or landscape photos with your faces near the middle work best.
+   - Landscape photos with your faces near the middle work best, at least
+     1000 pixels wide so they stay sharp.
    ===================================================================== */
 
 window.KB_PHOTOS = {
 
-  // The photo strip. The photobooth on the first screen prints these
-  // four at a time, and keeps cycling through the whole list.
-  // The tucked-in strip after opening shows the first four.
+  // The photo strip: four photos, top to bottom. The photobooth on the
+  // first screen prints this strip, and the same strip is tucked in after opening.
   strip: [
-    "images/polaroid-padar.jpg",
-    "images/polaroid-hunter-valley.jpg",
-    "images/polaroid-dancing.jpg",
-    "images/polaroid-florence.jpg",
-    "images/polaroid-sintra.jpg",
-    "images/polaroid-northern-lights.jpg"
+    "images/strip-padar.jpg",
+    "images/strip-hunter-valley.jpg",
+    "images/strip-dancing.jpg",
+    "images/strip-florence.jpg"
   ],
 
   // The big photo behind the words "Save the Date" after opening.

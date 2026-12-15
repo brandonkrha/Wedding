@@ -7,8 +7,8 @@ Live at **https://katieandbrandonkrha.com**, hosted free on GitHub Pages from th
 ## What's new in this version
 
 - **New save the date (`index.html`): a photobooth and a love letter.**
-  - **First screen:** "Katie & Brandon Krha · We are getting *Married*", a silver photobooth slot that prints one black-and-white photo strip of four photos, feeding it out in small stop-start jolts like an old photobooth, then leaving it there, then "Save the *Date*", 5th November 2027 and an **Open invitation** button.
-  - **After opening:** "Please save the date for the wedding of Katie & Brandon", the date and place, then a collage: a tilted black-and-white photo with "Save the *Date*" across it, an ivory letter card with a Church Point postmark ("We'd love to celebrate this special day with you"), and a photo strip tucked across them.
+  - **First screen:** "Katie & Brandon Krha · We are getting *Married*", a silver photobooth slot that prints one black-and-white photo strip of four photos, feeding it out in small stop-start jolts like an old photobooth, holding it, then printing it again, then "Save the *Date*", 5th November 2027 and an **Open invitation** button.
+  - **After opening:** "Please save the date for the wedding of Katie & Brandon Krha", the date and place, then a collage: a tilted black-and-white photo with "Save the *Date*" across it, an ivory letter card with a Church Point postmark ("We'd love to celebrate this special day with you"), and a photo strip tucked across them.
   - Then, unchanged: the countdown, "Formal invitation to follow", the calendar and map buttons, the address, the links to Our story, Wedding info, FAQs and RSVP, and a **Reopen invitation** link underneath that takes guests back to the photobooth to watch it again.
   - Everything fades gently into view as guests scroll. With "reduce motion" switched on, nothing moves and the strip simply sits in the photobooth.
   - Linking straight to `katieandbrandonkrha.com/#details` skips the first screen.

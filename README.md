@@ -9,7 +9,7 @@ Live at **https://katieandbrandonkrha.com**, hosted free on GitHub Pages from th
 - **New save the date (`index.html`): a photobooth and a love letter.**
   - **First screen:** "Katie & Brandon Krha · We are getting *Married*", a silver photobooth slot that prints one black-and-white photo strip of four photos, feeding it out in small stop-start jolts like an old photobooth, holding it, then printing it again, then "Save the *Date*", 5th November 2027 and an **Open invitation** button.
   - **After opening:** "Please save the date for the wedding of Katie & Brandon Krha", the date and place, then a collage: a tilted black-and-white photo with "Save the *Date*" across it, an ivory letter card with a Church Point postmark ("We'd love to celebrate this special day with you"), and a photo strip tucked across them.
-  - Then, unchanged: the countdown, "Formal invitation to follow", the calendar and map buttons, the address, the links to Our story, Wedding info, FAQs and RSVP, and a **Reopen invitation** link underneath that takes guests back to the photobooth to watch it again.
+  - Then, unchanged: the countdown, "Formal invitation to follow", the calendar and map buttons, the address, the links to Our story, Wedding info, FAQs and RSVP (**hidden for now**, see below), and a **Reopen invitation** link underneath that takes guests back to the photobooth to watch it again.
   - Everything fades gently into view as guests scroll. With "reduce motion" switched on, nothing moves and the strip simply sits in the photobooth.
   - Linking straight to `katieandbrandonkrha.com/#details` skips the first screen.
 - **New file `photos.js`:** the one place to change the photos (see Editing tips). Photos are turned black and white automatically, so colour photos are fine.
@@ -71,6 +71,8 @@ Search the files for **✏️**: every spot that needs your input is marked with
 Make sure downloaded files keep their exact names. If your computer renames one to `index (1).html`, rename it back before uploading.
 
 ## Editing tips
+
+- **Page links hidden for launch:** the Our story, Wedding info, FAQs and RSVP links on the save the date are switched off, so guests only see the save the date. The pages still work if you type the address, for testing: `katieandbrandonkrha.com/story.html`, `/info.html`, `/faq.html`, `/rsvp.html`. To show the links again, open `index.html`, search for ✏️ Hidden for now, and delete the word `hidden` on the line below it.
 
 - **Save-the-date photos: edit `photos.js`.**
   1. Upload the new photo into the `images` folder.

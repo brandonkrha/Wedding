@@ -164,6 +164,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--plum);outline-offse
 .more{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 28px;margin:34px 0 0;padding:22px 0 0;list-style:none;border-top:1px solid var(--line)}
 .more a{color:var(--ink);text-decoration:none;font-size:21px;font-weight:500;padding:6px 0;border-bottom:1px solid var(--mauve)}
 .more a:hover{color:var(--plum);border-bottom-color:var(--plum)}
+.more[hidden]{display:none}
 .again{margin:36px auto 0;font:500 19px/1 "Cormorant Garamond",serif;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);
   background:none;border:0;border-bottom:1px solid var(--mauve);padding:10px 2px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:10px}
 .again:hover{color:var(--plum);border-bottom-color:var(--plum)}
@@ -243,9 +244,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--plum);outline-offse
       <div class="count" id="count">
         <div><b id="m">–</b><span id="ml">months</span></div>
         <div><b id="d">–</b><span id="dl">days</span></div>
-        <div><b id="h">–</b><span id="hl">hours</span></div>
-        <div><b id="n">–</b><span id="nl">minutes</span></div>
-        <div><b id="s">–</b><span id="sl">seconds</span></div>
       </div>
     </div>
   </section>
@@ -259,8 +257,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--plum);outline-offse
       <a href="https://www.google.com/maps/search/?api=1&amp;query=Pasadena%2C%201858%20Pittwater%20Rd%2C%20Church%20Point%20NSW%202105">View on map</a>
     </div>
     <p class="note">1858 Pittwater Road, Church Point NSW 2105</p>
-    <!-- Links to the other pages -->
-    <ul class="more" aria-label="More about the wedding">
+    <!-- Links to the other pages.
+         ✏️ Hidden for now: guests can't click through, but the pages still work if you type the address.
+         To show these links again, delete the word  hidden  in the line below (keep everything else). -->
+    <ul class="more" aria-label="More about the wedding" hidden>
       <li><a href="story.html">Our story</a></li>
       <li><a href="info.html">Wedding info</a></li>
       <li><a href="faq.html">FAQs</a></li>
@@ -388,7 +388,7 @@ const tick=()=>{const now=new Date();
   const days=Math.floor(r/86400);r%=86400;
   const hrs=Math.floor(r/3600);r%=3600;
   const mins=Math.floor(r/60),secs=r%60;
-  set("m",months,"month");set("d",days,"day");set("h",hrs,"hour",true);set("n",mins,"minute",true);set("s",secs,"second",true);};
+  set("m",months,"month");set("d",days,"day");};
 tick();timer=setInterval(tick,1000);
 }
 </script>

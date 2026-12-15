@@ -1,10 +1,10 @@
 /* Shared styles for every page except the save-the-date (index.html), which keeps its own.
    VOICE  semi-formal, warm, unhurried: like the printed details card that comes with an invitation
-   COLOUR deep plum bands, white paper, near-black ink, plum and mauve accents (same as the save the date)
+   COLOUR deep olive bands, warm white paper, near-black ink, plum and mauve accents (same as the save the date)
    TYPE   Pinyon Script for names only, Cormorant Garamond for everything else */
 
-:root{--blue:#3b1d31;--deep:#2a1423;--plum:#6b3358;--paper:#fdfcf9;--ink:#2e2430;--soft:#5a4d58;--sand:#a9849a;--wash:#f4edf0;--line:#e3d6dc;color-scheme:light}
-/* --blue is the deep plum band colour (kept the old name so nothing else had to change) */
+:root{--blue:#3d4330;--deep:#2c3122;--plum:#6b3358;--paper:#f6f2ea;--ink:#2e2430;--soft:#5a4d58;--sand:#a9849a;--wash:#ebeadf;--line:#dcdbcb;color-scheme:light}
+/* --blue is the deep olive band colour (kept the old name so nothing else had to change) */
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:120px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

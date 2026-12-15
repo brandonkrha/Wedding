@@ -6,15 +6,16 @@ Live at **https://katieandbrandonkrha.com**, hosted free on GitHub Pages from th
 
 ## What's new in this version
 
-- **New save the date (`index.html`): a letter in a plum envelope.**
-  - Guests first see a close-up of a plum envelope, "With love from Katie & Brandon", sealed with an ivory-silver wax seal with a K&B monogram.
-  - Tapping anywhere (or scrolling) breaks the seal. The view pulls back, the flap lifts, and an ivory deckle-edged card rises out with two polaroids and a "Save the date" heart tag. It takes about 2 seconds.
-  - Scrolling down shows the details: names and date, "Celebrate with us at Pasadena", the live countdown, "Formal invitation to follow", the calendar and map buttons, links to the other pages, four polaroids of favourite moments, and a photo footer signed "Sincerely, Katie & Brandon" with a **Back to envelope** button.
-  - **Skip to the details** sits under the closed envelope. Guests who have opened it before go straight to the open envelope next time.
-  - If a guest has "reduce motion" switched on, the envelope simply fades open with no zooming or flipping.
-  - Everything is drawn in code (HTML, CSS and SVG): envelope, wax seal, card, heart and paper grain. No bought images.
-- **New photo copies in `images/`:** smaller, square versions for the polaroids (`polaroid-*.jpg`) and a black-and-white footer photo (`footer-hunter-valley.jpg`), so the page loads quickly on phones.
-- **Link preview (`og-image.jpg`)** remade to show the open envelope and the names.
+- **New save the date (`index.html`): a photobooth and a love letter.**
+  - **First screen:** "Katie & Brandon · We are getting *Married*", a silver photobooth slot that keeps printing black-and-white photo strips (four photos at a time, cycling through your list), then "Save the *Date*", 5th November 2027 and an **Open invitation** button.
+  - **After opening:** "Please save the date for the wedding of Katie & Brandon", the date and place, then a collage: a tilted black-and-white photo with "Save the *Date*" across it, an ivory letter card with a Church Point postmark ("We'd love to celebrate this special day with you"), and a photo strip tucked across them.
+  - Then, unchanged: the countdown, "Formal invitation to follow", the calendar and map buttons, the address, and the links to Our story, Wedding info, FAQs and RSVP as the last line.
+  - Everything fades gently into view as guests scroll. With "reduce motion" switched on, nothing moves and the strip simply sits in the photobooth.
+  - Linking straight to `katieandbrandonkrha.com/#details` skips the first screen.
+- **New file `photos.js`:** the one place to change the photos (see Editing tips). Photos are turned black and white automatically, so colour photos are fine.
+- **New photo:** `images/polaroid-hunter-valley.jpg` (a square black-and-white copy for the strip).
+- **Link preview (`og-image.jpg`)** remade to show the collage and names.
+- The background on every page is now the same warm ivory.
 
 ## Your to-do list
 
@@ -33,8 +34,8 @@ Search the files for **✏️**: every spot that needs your input is marked with
 - [ ] If the Manarola photo is from the web, one of your own from that day
 
 **Save the date**
-- [ ] Choose whether returning guests should land on the open envelope (current) or see the sealed envelope every time
-- [ ] Optional: swap any of the polaroid photos (see Editing tips)
+- [ ] Swap in your engagement photos when you have them (edit `photos.js`)
+
 
 **Website admin**
 - [ ] Tick **Enforce HTTPS** in Settings → Pages once GitHub's DNS check passes
@@ -45,14 +46,15 @@ Search the files for **✏️**: every spot that needs your input is marked with
 
 | File | What it is |
 |---|---|
+| `photos.js` | ✏️ The list of photos used on the save the date |
 | `index.html` | Save-the-date homepage (has its own styles built in) |
-| `couple.jpg` | Original Komodo couple photo (the envelope uses the smaller copy `images/polaroid-padar.jpg`) |
+| `couple.jpg` | Original Komodo couple photo (the strip uses the smaller copy `images/polaroid-padar.jpg`) |
 | `images/` | All photos: Our story page, plus the `polaroid-*.jpg` and `footer-hunter-valley.jpg` copies used on the save the date |
 | `story.html` | Our story |
 | `info.html` | Wedding info: the day, venue, getting there, where to stay, what to wear, gifts |
 | `faq.html` | FAQs (questions open and close when clicked) |
 | `rsvp.html` | RSVP, "coming soon" for now |
-| `styles.css` | Shared look for every page except the save the date |
+| `styles.css` | Shared look for every page except the save the date (olive and plum colours are set at the top) |
 | `site.js` | Shared menu and footer: edit the menu once here and every page updates |
 | `pittwater.svg` | Waterfront drawing in the page headers |
 | `wedding.ics` | Calendar file behind "Add to Apple Calendar" |
@@ -70,8 +72,13 @@ Make sure downloaded files keep their exact names. If your computer renames one 
 
 ## Editing tips
 
-- **Save-the-date photos:** the two envelope polaroids and the four "favourite moments" polaroids are marked ✏️ in `index.html`. To swap one, put a **square** photo in `images/` and change the file name in that line. Square photos about 640 × 640 pixels load fastest.
-- **Replay the envelope while testing:** add `?open` to the address to skip it, or click **Back to envelope** at the bottom to close it again. If your browser remembers you opened it, a private window shows it sealed.
+- **Save-the-date photos: edit `photos.js`.**
+  1. Upload the new photo into the `images` folder.
+  2. Open `photos.js` and change a file name in the `strip` list, or the `feature` line for the big "Save the Date" photo. Keep the quote marks and the comma at the end of each line.
+  3. Upload `photos.js` again. That's it: both photo strips and the big photo update together.
+  - The strip can have as many photos as you like. The photobooth prints four at a time and keeps cycling. The tucked-in strip shows the first four.
+  - Square or landscape photos, with your faces near the middle, crop best. Photos about 1000 pixels wide load quickly on phones.
+- **Testing:** add `#details` to the address to skip the first screen.
 
 - **Menu:** edit the `pages` list at the top of `site.js`. To switch RSVPs on, set `rsvpOpen = true`.
 - **Photos on other pages:** put images in an `images/` folder, then replace a placeholder such as

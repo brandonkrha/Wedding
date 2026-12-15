@@ -305,14 +305,17 @@ function printOnce(){
   times.push(0);frames.push({transform:"translate(0,-104%)",opacity:1});
   push(-104,rnd(500,900));                           // the machine "thinks" first
   const steps=11, w=Array.from({length:steps},()=>rnd(.6,1.4)), sum=w.reduce((a,b)=>a+b,0);
-  for(let k=0;k<steps;k++){
-    pos=k===steps-1?0:pos+104*w[k]/sum;
+  const stutters=2;                                  // ✏️ how many stutters before it prints smoothly
+  for(let k=0;k<stutters;k++){
+    pos=pos+104*w[k]/sum;
     const jx=rnd(-.6,.6), jr=rnd(-.35,.35);
     push(pos+.8,rnd(110,190),1,jx,jr);                // quick jolt, slightly past
     push(pos,rnd(60,90),1,jx*.4,jr*.4);              // settles back
     push(pos,rnd(180,520),1,jx*.4,jr*.4);            // pause before the next jolt
   }
-  push(0,10,1,0,0);
+  // Warmed up: the rest prints in one smooth, steady glide
+  frames[frames.length-1].easing="cubic-bezier(.4,0,.3,1)";
+  push(0,2200,1,0,0);                                // ✏️ glide time in milliseconds (2200 = 2.2 seconds)
   push(0,2600);                                      // hold the finished strip
   push(3,700,0);                                     // it's taken away
   push(-104,10,0);

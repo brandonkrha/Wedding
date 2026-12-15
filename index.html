@@ -84,13 +84,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--plum);outline-offse
 .slot::after{content:"";position:absolute;left:0;right:0;top:0;height:7%;z-index:2;
   background:linear-gradient(180deg,#1e1d1c,#3a3836 60%,rgba(58,56,54,0));pointer-events:none}
 .slot .pstrip{position:absolute;left:12%;right:12%;top:4.5%;z-index:1;transform:translateY(-105%)}
-.slot .pstrip.printing{animation:print 7.5s cubic-bezier(.35,0,.45,1) infinite}
-@keyframes print{
-  0%{transform:translateY(-105%);opacity:1}
-  55%{transform:translateY(0);opacity:1}
-  86%{transform:translateY(0);opacity:1}
-  100%{transform:translateY(2%);opacity:0}
-}
+.slot .pstrip{will-change:transform,opacity}
 
 .std{margin:0}
 .std .caps{font-size:clamp(24px,6.6vw,34px);letter-spacing:.12em;line-height:1.1}
@@ -169,6 +163,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--plum);outline-offse
 .more{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 28px;margin:34px 0 0;padding:22px 0 0;list-style:none;border-top:1px solid var(--line)}
 .more a{color:var(--ink);text-decoration:none;font-size:21px;font-weight:500;padding:6px 0;border-bottom:1px solid var(--mauve)}
 .more a:hover{color:var(--plum);border-bottom-color:var(--plum)}
+.again{margin:36px auto 0;font:500 19px/1 "Cormorant Garamond",serif;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);
+  background:none;border:0;border-bottom:1px solid var(--mauve);padding:10px 2px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:10px}
+.again:hover{color:var(--plum);border-bottom-color:var(--plum)}
+.again svg{width:18px;height:18px}
 
 /* Gentle fade-up as things come into view */
 .js .reveal{opacity:0;translate:0 26px;transition:opacity .9s ease,translate 1s cubic-bezier(.2,.7,.2,1)}
@@ -177,7 +175,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--plum);outline-offse
 
 @media(max-width:380px){.count{gap:2px}.count div{min-width:0;flex:1}.count span{font-size:15px}.btns a{width:100%}}
 @media(prefers-reduced-motion:reduce){
-  .slot .pstrip,.slot .pstrip.printing{animation:none;transform:none}
+  .slot .pstrip{transform:none}
   .opening{transition:opacity .3s}.is-leaving .opening{transform:none}
   .js .reveal{opacity:1;translate:none;transition:none}
 }
@@ -267,6 +265,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--plum);outline-offse
       <li><a href="faq.html">FAQs</a></li>
       <li><a href="rsvp.html">RSVP</a></li>
     </ul>
+    <button class="again" id="again" type="button">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3.5 10a6.5 6.5 0 1 0 2-4.7"/><path d="M3 2.8v3.6h3.6"/></svg>
+      Reopen invitation</button>
   </section>
 </main>
 
@@ -289,17 +290,49 @@ const pick=start=>[0,1,2,3].map(k=>list[(start+k)%list.length]);
 $("feature-photo").src=P.feature||list[0];
 if(list.length){fill($("tucked-strip"),pick(0));}
 
-/* The photobooth: prints a strip, fades it, then prints the next four photos */
+/* The photobooth: feeds each strip out in small, uneven jolts with pauses,
+   like an old printer, holds it, lets it go, then prints the next four photos. */
 const booth=$("booth-strip");
-let turn=0;
-if(list.length){
-  fill(booth,pick(0));
-  if(!reduce){
-    booth.classList.add("printing");
-    booth.addEventListener("animationiteration",()=>{turn=(turn+4)%list.length;fill(booth,pick(turn));});
-    list.forEach(f=>{const i=new Image();i.src=f;});   // load them all early so nothing flickers
+let turn=0, running=false, anim=null;
+const rnd=(a,b)=>a+Math.random()*(b-a);
+function printOnce(){
+  if(!running)return;
+  // Build the stop-start movement: about 11 jolts of uneven size, each followed by an uneven pause
+  const frames=[], times=[];
+  let t=0, pos=-104;
+  const push=(y,dt,o=1,x=0,r=0)=>{t+=dt;times.push(t);frames.push({transform:`translate(${x}px,${y}%) rotate(${r}deg)`,opacity:o});};
+  times.push(0);frames.push({transform:"translate(0,-104%)",opacity:1});
+  push(-104,rnd(500,900));                           // the machine "thinks" first
+  const steps=11, w=Array.from({length:steps},()=>rnd(.6,1.4)), sum=w.reduce((a,b)=>a+b,0);
+  for(let k=0;k<steps;k++){
+    pos=k===steps-1?0:pos+104*w[k]/sum;
+    const jx=rnd(-.6,.6), jr=rnd(-.35,.35);
+    push(pos+.8,rnd(110,190),1,jx,jr);                // quick jolt, slightly past
+    push(pos,rnd(60,90),1,jx*.4,jr*.4);              // settles back
+    push(pos,rnd(180,520),1,jx*.4,jr*.4);            // pause before the next jolt
   }
+  push(0,10,1,0,0);
+  push(0,2600);                                      // hold the finished strip
+  push(3,700,0);                                     // it's taken away
+  push(-104,10,0);
+  push(-104,500,0);                                  // short gap before the next one
+  const total=t;
+  anim=booth.animate(frames.map((f,i)=>({...f,offset:times[i]/total})),{duration:total,easing:"linear",fill:"forwards"});
+  anim.finished.then(()=>{
+    if(!running)return;
+    turn=(turn+4)%list.length; fill(booth,pick(turn)); printOnce();
+  }).catch(()=>{});
 }
+function startBooth(){
+  if(!list.length)return;
+  turn=0; fill(booth,pick(0));
+  if(reduce||!booth.animate)return;
+  if(anim)anim.cancel();
+  running=true; printOnce();
+}
+function stopBooth(){running=false;if(anim)anim.cancel();}
+list.forEach(f=>{const i=new Image();i.src=f;});     // load them all early so nothing flickers
+if(root.classList.contains("is-closed"))startBooth();
 
 /* ---- Opening the invitation ---- */
 let io;
@@ -314,12 +347,22 @@ function openUp(){
   root.classList.add("is-leaving");
   setTimeout(()=>{
     root.classList.remove("is-closed","is-leaving");root.classList.add("is-open");
+    stopBooth();
     scrollTo(0,0);
     $("details").focus({preventScroll:true});
     watch();
   },reduce?150:650);
 }
 $("open-btn").addEventListener("click",openUp);
+
+/* Reopen: back to the first screen to watch the photobooth again */
+$("again").addEventListener("click",()=>{
+  root.classList.remove("is-open");root.classList.add("is-closed");
+  if(location.hash==="#details")history.replaceState(null,"",location.pathname+location.search.replace(/[?&]open\b/,""));
+  scrollTo(0,0);
+  startBooth();
+  $("open-btn").focus({preventScroll:true});
+});
 if(root.classList.contains("is-open"))watch();
 
 /* ---- Calendar link ---- */

@@ -7,9 +7,9 @@ Live at **https://katieandbrandonkrha.com**, hosted free on GitHub Pages from th
 ## What's new in this version
 
 - **New save the date (`index.html`): a photobooth and a love letter.**
-  - **First screen:** "Katie & Brandon · We are getting *Married*", a silver photobooth slot that keeps printing black-and-white photo strips (four photos at a time, cycling through your list), then "Save the *Date*", 5th November 2027 and an **Open invitation** button.
+  - **First screen:** "Katie & Brandon · We are getting *Married*", a silver photobooth slot that keeps printing black-and-white photo strips, feeding them out in small stop-start jolts like an old photobooth (four photos at a time, cycling through your list, and slightly different every time), then "Save the *Date*", 5th November 2027 and an **Open invitation** button.
   - **After opening:** "Please save the date for the wedding of Katie & Brandon", the date and place, then a collage: a tilted black-and-white photo with "Save the *Date*" across it, an ivory letter card with a Church Point postmark ("We'd love to celebrate this special day with you"), and a photo strip tucked across them.
-  - Then, unchanged: the countdown, "Formal invitation to follow", the calendar and map buttons, the address, and the links to Our story, Wedding info, FAQs and RSVP as the last line.
+  - Then, unchanged: the countdown, "Formal invitation to follow", the calendar and map buttons, the address, the links to Our story, Wedding info, FAQs and RSVP, and a **Reopen invitation** link underneath that takes guests back to the photobooth to watch it again.
   - Everything fades gently into view as guests scroll. With "reduce motion" switched on, nothing moves and the strip simply sits in the photobooth.
   - Linking straight to `katieandbrandonkrha.com/#details` skips the first screen.
 - **New file `photos.js`:** the one place to change the photos (see Editing tips). Photos are turned black and white automatically, so colour photos are fine.

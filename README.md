@@ -14,7 +14,7 @@ Live at **https://katieandbrandonkrha.com**, hosted free on GitHub Pages from th
   - Linking straight to `katieandbrandonkrha.com/#details` skips the first screen.
 - **New file `photos.js`:** the one place to change the photos (see Editing tips). Photos are turned black and white automatically, so colour photos are fine.
 - **Strip photos:** `images/strip-padar.jpg`, `strip-hunter-valley.jpg`, `strip-dancing.jpg` and `strip-florence.jpg` are sharp copies cropped to the photobooth frame shape.
-- **Link preview (`og-image.jpg`)** remade to show the collage and names.
+- **Link preview (`og-image-v2.jpg`)** remade to show the collage and names.
 - The background on every page is now the same warm ivory.
 
 ## Your to-do list
@@ -58,7 +58,7 @@ Search the files for **✏️**: every spot that needs your input is marked with
 | `site.js` | Shared menu and footer: edit the menu once here and every page updates |
 | `pittwater.svg` | Waterfront drawing in the page headers |
 | `wedding.ics` | Calendar file behind "Add to Apple Calendar" |
-| `og-image.jpg` | Preview image when the link is texted or shared |
+| `og-image-v2.jpg` | Preview image when the link is texted or shared |
 | `favicon.svg` | K&B icon in the browser tab |
 | `CNAME` | Tells GitHub Pages to use katieandbrandonkrha.com |
 
